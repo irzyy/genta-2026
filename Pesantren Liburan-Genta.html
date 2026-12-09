@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENTA 2026 — Generasi Tangguh & Tauladan | Islamic Youth Camp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Scope Base agar 100% aman di WordPress maupun Browser Mandiri */
+        .genta-wrapper,
+        .genta-wrapper *,
+        .genta-wrapper *::before,
+        .genta-wrapper *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #e2ad11;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .genta-wrapper {
+            --emerald: #1B4D3E;
+            --emerald-dark: #113328;
+            --emerald-logo: #0F5238;
+            --gold: #D4AF37;
+            --gold-logo: #C89D28;
+            --gold-soft: #F9F4E8;
+            --cream: #FAF9F6;
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #475569;
+            --border-light: #E2E8F0;
+
+            background-color: var(--cream);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .genta-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ================= KEYFRAME ANIMATIONS ================= */
+        @keyframes gentaSpinSlow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes gentaSpinReverse {
+            0% { transform: rotate(360deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        @keyframes gentaParticleFloat {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) translateX(6px);
+                opacity: 0.95;
+            }
+        }
+
+        @keyframes gentaFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentaShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes gentaPulseGold {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(212, 175, 55, 0);
+            }
+        }
+
+        @keyframes gentaShineSweep {
+            0% { left: -75%; }
+            25% { left: 125%; }
+            100% { left: 125%; }
+        }
+
+        @keyframes gentaIconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* ================= NAVBAR ================= */
+        .genta-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .genta-navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 72px;
+            gap: 16px;
+        }
+
+        .genta-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        /* Logo SVG Statis dengan Ukuran Eksplisit */
+        .genta-brand-svg {
+            width: 48px;
+            height: 44px;
+            max-width: 48px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .genta-brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .genta-brand-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            color: var(--emerald-logo);
+            line-height: 1.1;
+        }
+
+        .genta-brand-sub {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--gold-logo);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .genta-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .genta-nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 0;
+            transition: color 0.25s ease;
+        }
+
+        .genta-nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-logo);
+            transition: width 0.25s ease;
+        }
+
+        .genta-nav-links a:hover {
+            color: var(--emerald);
+        }
+
+        .genta-nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .genta-btn-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--emerald);
+            color: var(--white) !important;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .genta-btn-nav:hover {
+            background-color: var(--emerald-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(27, 77, 62, 0.25);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .genta-hero {
+            position: relative;
+            background: linear-gradient(155deg, var(--emerald-dark) 0%, var(--emerald) 58%, #154234 100%);
+            color: var(--white);
+            padding: 64px 0 80px 0;
+            overflow: hidden;
+        }
+
+        .genta-hero::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0) 70%);
+            pointer-events: none;
+        }
+
+        .genta-hero::after {
+            content: "";
+            position: absolute;
+            bottom: -120px;
+            left: -120px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0) 70%);
+            pointer-events: none;
+        }
+
+        /* Animated Rub el Hizb Ornaments */
+        .genta-ornament-left {
+            position: absolute;
+            top: 44px;
+            left: 5%;
+            width: 88px;
+            height: 88px;
+            max-width: 88px;
+            color: rgba(212, 175, 55, 0.26);
+            animation: gentaSpinSlow 28s linear infinite;
+            pointer-events: none;
+        }
+
+        .genta-ornament-right {
+            position: absolute;
+            bottom: 64px;
+            right: 5%;
+            width: 100px;
+            height: 100px;
+            max-width: 100px;
+            color: rgba(212, 175, 55, 0.22);
+            animation: gentaSpinReverse 32s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Floating Gold Particles */
+        .genta-particle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--gold);
+            pointer-events: none;
+            animation: gentaParticleFloat 4.5s ease-in-out infinite;
+        }
+
+        .genta-p1 { width: 6px; height: 6px; top: 20%; left: 16%; animation-duration: 4.2s; }
+        .genta-p2 { width: 8px; height: 8px; top: 32%; right: 18%; animation-duration: 5.4s; animation-delay: 0.7s; }
+        .genta-p3 { width: 5px; height: 5px; bottom: 26%; left: 22%; animation-duration: 4.8s; animation-delay: 1.3s; }
+        .genta-p4 { width: 7px; height: 7px; top: 16%; right: 30%; animation-duration: 5.1s; animation-delay: 0.4s; }
+        .genta-p5 { width: 6px; height: 6px; bottom: 22%; right: 26%; animation-duration: 4.6s; animation-delay: 1.8s; }
+        .genta-p6 { width: 4px; height: 4px; top: 48%; left: 12%; animation-duration: 3.9s; animation-delay: 1.1s; }
+
+        .genta-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* STATIC HERO LOGO BOX (TIDAK ADA ANIMASI PADA LOGO) */
+        .genta-hero-logo-box {
+            display: inline-block;
+            background-color: var(--white);
+            padding: 20px 34px 18px 34px;
+            border-radius: 22px;
+            border: 2px solid rgba(212, 175, 55, 0.7);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+            margin-bottom: 24px;
+        }
+
+        .genta-hero-logo-svg {
+            width: 190px;
+            height: 132px;
+            max-width: 190px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Shimmer Divider Line below Logo */
+        .genta-shimmer-line {
+            width: 140px;
+            height: 3px;
+            margin: 0 auto 20px auto;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(212,175,55,0.15) 0%, #F5D76E 50%, rgba(212,175,55,0.15) 100%);
+            background-size: 200% auto;
+            animation: gentaShimmer 3.5s linear infinite;
+        }
+
+        /* Staggered Entrance Animations */
+        .genta-fade-1 { animation: gentaFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+        .genta-fade-2 { animation: gentaFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+        .genta-fade-3 { animation: gentaFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+        .genta-fade-4 { animation: gentaFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+
+        .genta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 18px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            animation: gentaPulseGold 3s infinite;
+        }
+
+        .genta-hero-title {
+            margin: 0 0 14px 0;
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--white);
+        }
+
+        .genta-hero-title span {
+            color: var(--gold);
+        }
+
+        .genta-hero-desc {
+            margin: 0 auto 32px auto;
+            max-width: 670px;
+            font-size: 16px;
+            color: #E2E8F0;
+            line-height: 1.7;
+        }
+
+        .genta-hero-cta-wrap {
+            margin-bottom: 42px;
+        }
+
+        /* Primary Button with Shine Sweep Animation */
+        .genta-btn-primary {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--gold);
+            color: var(--emerald-dark) !important;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 16px 34px;
+            border-radius: 14px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .genta-btn-primary::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: gentaShineSweep 4.5s infinite;
+        }
+
+        .genta-btn-primary:hover {
+            background-color: #E2BF47;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Summary Info Grid */
+        .genta-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: left;
+        }
+
+        .genta-info-card {
+            background-color: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 18px 20px;
+            transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .genta-info-card:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            border-color: rgba(212, 175, 55, 0.65);
+            transform: translateY(-4px);
+        }
+
+        .genta-info-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .genta-info-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--white);
+            margin: 0 0 4px 0;
+        }
+
+        .genta-info-note {
+            font-size: 12px;
+            color: #CBD5E1;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* ================= SECTION COMMON ================= */
+        .genta-section {
+            padding: 74px 0;
+        }
+
+        .genta-section-alt {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .genta-section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 48px auto;
+        }
+
+        .genta-eyebrow {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-logo);
+            margin-bottom: 8px;
+        }
+
+        .genta-section-title {
+            margin: 0 0 12px 0;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1.25;
+        }
+
+        .genta-section-subtitle {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* ================= FILOSOFI & KONSEP DIGITAL DETOX ================= */
+        .genta-philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .genta-phil-card {
+            background-color: var(--cream);
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--gold-logo);
+            border-radius: 16px;
+            padding: 24px 22px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .genta-phil-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(27, 77, 62, 0.07);
+            border-color: var(--emerald);
+        }
+
+        .genta-phil-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--emerald);
+            background-color: rgba(27, 77, 62, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .genta-phil-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--emerald-dark);
+        }
+
+        .genta-phil-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ================= KURIKULUM (4 PILAR) ================= */
+        .genta-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .genta-pillar-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 26px 22px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .genta-pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(27, 77, 62, 0.1);
+            border-color: rgba(212, 175, 55, 0.65);
+        }
+
+        .genta-pillar-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background-color: var(--emerald);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .genta-pillar-card:hover .genta-pillar-icon {
+            transform: scale(1.08) rotate(-3deg);
+            background-color: var(--emerald-dark);
+        }
+
+        .genta-pillar-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1.3;
+        }
+
+        .genta-pillar-card p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ================= FASILITAS & INVESTASI HTM ================= */
+        .genta-facility-banner {
+            background-color: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 22px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .genta-htm-box {
+            background-color: var(--emerald);
+            color: var(--white);
+            border-radius: 18px;
+            padding: 26px 24px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .genta-htm-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .genta-htm-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .genta-htm-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--white);
+            margin: 0 0 6px 0;
+        }
+
+        .genta-htm-sub {
+            font-size: 13px;
+            color: #CBD5E1;
+            margin: 0;
+        }
+
+        .genta-facility-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .genta-facility-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--emerald-dark);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: transform 0.25s ease;
+        }
+
+        .genta-facility-list li:hover {
+            transform: translateX(4px);
+        }
+
+        .genta-facility-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--gold-logo);
+            flex-shrink: 0;
+        }
+
+        /* ================= PERLENGKAPAN (2 KOLOM KHUSUS PUTRA) ================= */
+        .genta-gear-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .genta-gear-box {
+            border-radius: 22px;
+            padding: 28px;
+            border: 1px solid var(--border-light);
+            background-color: var(--cream);
+        }
+
+        .genta-gear-box-danger {
+            background-color: #FEF2F2;
+            border-color: #FECACA;
+        }
+
+        .genta-gear-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .genta-gear-badge-ok {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--emerald);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .genta-gear-badge-no {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: #DC2626;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .genta-gear-head h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--emerald);
+        }
+
+        .genta-gear-box-danger .genta-gear-head h3 {
+            color: #991B1B;
+        }
+
+        .genta-gear-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .genta-gear-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-dark);
+            background-color: var(--white);
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .genta-gear-list li:hover {
+            transform: translateX(4px);
+            border-color: rgba(27, 77, 62, 0.35);
+        }
+
+        .genta-gear-box-danger .genta-gear-list li {
+            border-color: #FEE2E2;
+            color: #7F1D1D;
+        }
+
+        .genta-gear-box-danger .genta-gear-list li:hover {
+            border-color: #FCA5A5;
+        }
+
+        .genta-check-icon {
+            color: var(--emerald);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .genta-cross-icon {
+            color: #DC2626;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* ================= PENDAFTARAN (CLEAN WITHOUT EMBED & NO WA BUTTON) ================= */
+        .genta-reg-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            border-radius: 26px;
+            padding: 48px 32px;
+            color: var(--white);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(18, 53, 42, 0.16);
+        }
+
+        .genta-reg-card h2 {
+            margin: 0 0 12px 0;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .genta-reg-card p.genta-reg-lead {
+            margin: 0 auto 28px auto;
+            max-width: 630px;
+            font-size: 15.5px;
+            color: #E2E8F0;
+            line-height: 1.7;
+        }
+
+        .genta-reg-steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0 auto 30px auto;
+            max-width: 740px;
+        }
+
+        .genta-step-pill {
+            background-color: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            color: #F1F5F9;
+        }
+
+        .genta-step-pill strong {
+            color: var(--gold);
+        }
+
+        .genta-reg-contact-text {
+            margin: 26px auto 0 auto;
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            color: var(--gold-soft);
+        }
+
+        .genta-reg-contact-text strong {
+            color: var(--gold);
+            letter-spacing: 0.02em;
+        }
+
+        /* ================= FOOTER ================= */
+        .genta-footer {
+            background-color: var(--emerald-dark);
+            color: #CBD5E1;
+            padding: 36px 0;
+            border-top: 2px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .genta-footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .genta-footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .genta-footer-logo-wrap {
+            background-color: var(--white);
+            padding: 5px 7px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .genta-footer-svg {
+            width: 36px;
+            height: 32px;
+            max-width: 36px;
+            display: block;
+        }
+
+        .genta-footer-info {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .genta-footer-info strong {
+            color: var(--white);
+        }
+
+        .genta-footer-contact {
+            font-size: 13.5px;
+            color: var(--gold-soft);
+            text-align: right;
+        }
+
+        .genta-footer-contact strong {
+            color: var(--gold);
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 960px) {
+            .genta-pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .genta-philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+            .genta-facility-banner {
+                grid-template-columns: 1fr;
+            }
+            .genta-gear-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .genta-nav-links {
+                display: none;
+            }
+            .genta-hero {
+                padding: 48px 0 60px 0;
+            }
+            .genta-hero-title {
+                font-size: 28px;
+            }
+            .genta-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .genta-pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .genta-facility-list {
+                grid-template-columns: 1fr;
+            }
+            .genta-ornament-left,
+            .genta-ornament-right {
+                width: 56px;
+                height: 56px;
+                max-width: 56px;
+            }
+            .genta-reg-card {
+                padding: 36px 20px;
+            }
+            .genta-footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .genta-footer-contact {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="genta-wrapper">
+        <!-- NAVBAR -->
+        <header class="genta-navbar">
+            <div class="genta-container genta-navbar-inner">
+                <a href="#" class="genta-brand">
+                    <!-- Static Logo SVG -->
+                    <svg class="genta-brand-svg" width="48" height="44" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 20C14 35 16 62 35 76C52 88 76 86 91 71C103 59 104 37 98 20C100 35 95 51 82 60C68 70 48 69 35 58C23 48 19 33 22 20Z" fill="#C89D28"/>
+                        <path d="M36 28C45 28 53 31 58 36V58C53 53 45 50 36 50V28Z" fill="#0F5238"/>
+                        <path d="M84 28C75 28 67 31 62 36V58C67 53 75 50 84 50V28Z" fill="#0F5238"/>
+                    </svg>
+                    <div class="genta-brand-text">
+                        <span class="genta-brand-title">GENTA</span>
+                        <span class="genta-brand-sub">ISLAMIC YOUTH CAMP</span>
+                    </div>
+                </a>
+
+                <nav class="genta-nav-links">
+                    <a href="#filosofi">Konsep</a>
+                    <a href="#kurikulum">Kurikulum</a>
+                    <a href="#perlengkapan">Perlengkapan</a>
+                    <a href="#pendaftaran">Pendaftaran</a>
+                </nav>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQ2D1fPOHzS8-S0zw6DJgHI-1yGOKI_ysruu-PMgGAFZh-GQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="genta-btn-nav">
+                    Daftar Sekarang
+                </a>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="genta-hero">
+            <!-- Animated Islamic Geometric Ornaments (Rub el Hizb) -->
+            <svg class="genta-ornament-left" width="88" height="88" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="22" y="22" width="56" height="56" stroke="currentColor" stroke-width="2.5"/>
+                <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+
+            <svg class="genta-ornament-right" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="22" y="22" width="56" height="56" stroke="currentColor" stroke-width="2.5"/>
+                <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="2"/>
+            </svg>
+
+            <!-- Floating Gold Light Particles -->
+            <span class="genta-particle genta-p1" aria-hidden="true"></span>
+            <span class="genta-particle genta-p2" aria-hidden="true"></span>
+            <span class="genta-particle genta-p3" aria-hidden="true"></span>
+            <span class="genta-particle genta-p4" aria-hidden="true"></span>
+            <span class="genta-particle genta-p5" aria-hidden="true"></span>
+            <span class="genta-particle genta-p6" aria-hidden="true"></span>
+
+            <div class="genta-container genta-hero-content">
+                <!-- Static Official Logo Box (NO ANIMATION ON LOGO) -->
+                <div class="genta-hero-logo-box">
+                    <svg class="genta-hero-logo-svg" width="190" height="132" viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Gold Crescent -->
+                        <path d="M84 16C76 31 78 57 96 71C112 83 135 81 149 67C161 55 162 34 156 16C158 31 153 46 141 55C127 65 108 64 96 53C85 43 81 29 84 16Z" fill="#C89D28"/>
+                        <!-- Deep Emerald Open Book -->
+                        <path d="M97 24C106 24 114 27 118.5 32V53C114 48 106 45 97 45V24Z" fill="#0F5238"/>
+                        <path d="M143 24C134 24 126 27 121.5 32V53C126 48 134 45 143 45V24Z" fill="#0F5238"/>
+                        <!-- Bold Title -->
+                        <text x="120" y="122" text-anchor="middle" fill="#0F5238" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="800" font-size="34" letter-spacing="8">GENTA</text>
+                        <!-- Gold Accent Lines -->
+                        <line x1="28" y1="145" x2="54" y2="145" stroke="#C89D28" stroke-width="1.8"/>
+                        <line x1="186" y1="145" x2="212" y2="145" stroke="#C89D28" stroke-width="1.8"/>
+                        <!-- Subtext -->
+                        <text x="120" y="148" text-anchor="middle" fill="#C89D28" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="700" font-size="8.5" letter-spacing="3.2">ISLAMIC YOUTH CAMP</text>
+                    </svg>
+                </div>
+
+                <!-- Animated Shimmer Line -->
+                <div class="genta-shimmer-line" aria-hidden="true"></div>
+
+                <!-- Badge -->
+                <div class="genta-fade-1">
+                    <span class="genta-badge"> &bull; 100% DIGITAL DETOX</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="genta-hero-title genta-fade-2">
+                    GENTA 2026: <span>Generasi Tangguh &amp; Tauladan</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="genta-hero-desc genta-fade-3">
+                    Program Pesantren Kilat Liburan Sekolah 3 Hari 2 Malam untuk membentuk karakter santri putra jenjang SD yang cinta Al-Qur'an, beradab mulia, mandiri tanpa gawai, dan tangguh secara fisik maupun mental.
+                </p>
+
+                <!-- Primary CTA -->
+                <div class="genta-hero-cta-wrap genta-fade-3">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQ2D1fPOHzS8-S0zw6DJgHI-1yGOKI_ysruu-PMgGAFZh-GQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="genta-btn-primary">
+                        <span>Daftar via Google Form</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Key Summary Cards -->
+                <div class="genta-info-grid genta-fade-4">
+                    <div class="genta-info-card">
+                        <div class="genta-info-label">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span>Tanggal Pelaksanaan</span>
+                        </div>
+                        <p class="genta-info-value">25 – 27 Desember 2026</p>
+                        <p class="genta-info-note">Program Intensif 3 Hari 2 Malam (Menginap di Asrama Putra)</p>
+                    </div>
+
+                    <div class="genta-info-card">
+                        <div class="genta-info-label">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <span>Peserta &amp; Kuota</span>
+                        </div>
+                        <p class="genta-info-value">Laki-Laki & Perempuan (SD) Kelas 4, 5, 6</p>
+                        <p class="genta-info-note">Laki-laki & Perempuan &bull; Kuota Terbatas 40 Santri demi pendampingan optimal</p>
+                    </div>
+
+                    <div class="genta-info-card">
+                        <div class="genta-info-label">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <line x1="2" y1="10" x2="22" y2="10"/>
+                            </svg>
+                            <span>Infaq / HTM</span>
+                        </div>
+                        <p class="genta-info-value">Rp 180.000 / Santri </p>
+                        <p class="genta-info-note">Makan 9x, snack, penginapan asrama, modul, &amp; sertifikat</p>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- FILOSOFI & KONSEP DIGITAL DETOX -->
+        <section id="filosofi" class="genta-section genta-section-alt">
+            <div class="genta-container">
+                <div class="genta-section-header">
+                    <span class="genta-eyebrow">FILOSOFI &amp; PENDEKATAN</span>
+                    <h2 class="genta-section-title">Mengapa Memilih GENTA 2026?</h2>
+                    <p class="genta-section-subtitle">
+                        Dirancang khusus untuk mengisi waktu liburan akhir tahun santri putra dengan pengalaman kepesantrenan yang bermakna, hangat, dan terarah.
+                    </p>
+                </div>
+
+                <div class="genta-philosophy-grid">
+                    <div class="genta-phil-card">
+                        <span class="genta-phil-tag">Makna GENTA</span>
+                        <h3>Generasi Tangguh &amp; Tauladan</h3>
+                        <p>Genta melambangkan gema panggilan kebaikan. Kami membina santri putra agar memiliki ketangguhan mental serta menjadi teladan adab di rumah maupun sekolah.</p>
+                    </div>
+
+                    <div class="genta-phil-card">
+                        <span class="genta-phil-tag">100% Digital Detox</span>
+                        <h3>Bebas Gawai Selama 3 Hari</h3>
+                        <p>Mengistirahatkan anak dari layar HP dan game, menggantinya dengan interaksi sosial sehat, kebersamaan asrama, dan tadabbur Al-Qur'an.</p>
+                    </div>
+
+                
+                </div>
+            </div>
+        </section>
+
+        <!-- EMPAT PILAR KURIKULUM & FASILITAS -->
+        <section id="kurikulum" class="genta-section">
+            <div class="genta-container">
+                <div class="genta-section-header">
+                    <span class="genta-eyebrow">KURIKULUM PEMBINAAN</span>
+                    <h2 class="genta-section-title">Empat Pilar Utama GENTA</h2>
+                    <p class="genta-section-subtitle">
+                        Materi terpadu yang memadukan penguatan spiritual, pembentukan adab keseharian, keberanian berbicara, dan ketangkasan fisik putra.
+                    </p>
+                </div>
+
+                <div class="genta-pillars-grid" style="margin-bottom: 44px;">
+                    <!-- Pilar 1 -->
+                    <div class="genta-pillar-card">
+                        <div class="genta-pillar-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
+                        <h3>Fun-Qur'an &amp; Tahsin</h3>
+                        <p>Perbaikan bacaan Al-Qur'an dan hafalan surat pilihan dengan metode menyenangkan yang mudah dipahami anak.</p>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div class="genta-pillar-card">
+                        <div class="genta-pillar-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3>Pembinaan Adab &amp; Akhlak</h3>
+                        <p>Pembiasaan adab sehari-hari santri putra terhadap orang tua, guru, dan sesama selama berada di lingkungan pondok.</p>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div class="genta-pillar-card">
+                        <div class="genta-pillar-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </div>
+                        <h3>Public Speaking &amp; Leadership</h3>
+                        <p>Melatih keberanian berbicara di depan umum, pidato singkat, dan kepercayaan diri sebagai calon pemimpin masa depan.</p>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div class="genta-pillar-card">
+                        <div class="genta-pillar-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                            </svg>
+                        </div>
+                        <h3>Bela Diri Jiu-Jitsu</h3>
+                        <p>Latihan bela diri dasar Jiu-Jitsu untuk melatih disiplin, fokus, sportivitas, dan ketangguhan fisik santri putra.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas & Investasi HTM -->
+                <div class="genta-facility-banner">
+                    <div class="genta-htm-box">
+                        <div class="genta-htm-label">Investasi Kegiatan (HTM)</div>
+                        <p class="genta-htm-price">Rp 180.000</p>
+                        <p class="genta-htm-sub">Per Peserta &bull; All-Inclusive (3 Hari 2 Malam)</p>
+                    </div>
+
+                    <ul class="genta-facility-list">
+                        <li><span class="genta-facility-dot"></span><span>Makan 6x &amp; snack selama kegiatan</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Penginapan yang In Sya Allah nyaman &amp; aman</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Buku panduan / modul eksklusif santri</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Sertifikat resmi kelulusan GENTA 2026</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Sesi pelatihan Jiu-Jitsu &amp; outbound</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Pendampingan penuh panitia SMA</span></li>
+                    </ul>
+                </div>
+
+
+                 <!-- Fasilitas & Investasi HTM -->
+                <div class="genta-facility-banner">
+                    <div class="genta-htm-box">
+                        <div class="genta-htm-label">harga Spesial!!!</div>
+                        <p class="genta-htm-price">Rp 175.000</p>
+                        <p class="genta-htm-sub">Dengan Kategori Berikut :</p>
+                    </div>
+
+                    <ul class="genta-facility-list">
+                        <li><span class="genta-facility-dot"></span><span>Promo Kaka Adik / Rombongan Sekolah</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Buku panduan / modul eksklusif santri</span></li>
+                        <li><span class="genta-facility-dot"></span><span>Subsidi Silang / Kuota khusus (Anak yatim/Kurang mampu)</span></li>
+                        <li><span class="genta-facility-dot"></span><span>5 Peserta pertama Yang Chat Admin</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERLENGKAPAN PESERTA (KHUSUS PUTRA) -->
+        <section id="perlengkapan" class="genta-section genta-section-alt">
+            <div class="genta-container">
+                <div class="genta-section-header">
+                    <span class="genta-eyebrow">PERSIAPAN KEGIATAN</span>
+                    <h2 class="genta-section-title">Perlengkapan Santri Putra (Laki-Laki)</h2>
+                    <p class="genta-section-subtitle">
+                        Mohon pastikan seluruh perlengkapan wajib dibawa dan beri label nama pada barang pribadi ananda.
+                    </p>
+                </div>
+
+                <div class="genta-gear-grid">
+                    <!-- Kolom Wajib Dibawa -->
+                    <div class="genta-gear-box">
+                        <div class="genta-gear-head">
+                            <div class="genta-gear-badge-ok">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <h3>Wajib Dibawa (Santri Putra)</h3>
+                        </div>
+
+                        <ul class="genta-gear-list">
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Baju koko / taqwa minimal 2 stel (rapi &amp; sopan)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Sarung (2 buah) dan peci / songkok hitam polos</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Kaos olahraga &amp; celana training panjang untuk sesi Jiu-Jitsu</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Pakaian ganti harian sopan secukupnya &amp; pakaian dalam</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Peralatan mandi &amp; pribadi (handuk, sabun, sikat &amp; pasta gigi)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span> alat tulis (buku catatan + pulpen)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Tumbler air minum pribadi &amp; sandal jepit</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Obat-obatan pribadi (jika memiliki riwayat kesehatan khusus)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Perlengkapan Tidur (Selimut/Jaket, Bantal Dll)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Alat makan (Sendok, Piring/tepak, Dll)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Dilarang Keras -->
+                    <div class="genta-gear-box genta-gear-box-danger">
+                        <div class="genta-gear-head">
+                            <div class="genta-gear-badge-no">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                                </svg>
+                            </div>
+                            <h3>Dilarang Keras Dibawa</h3>
+                        </div>
+
+                        <ul class="genta-gear-list">
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>HP / Smartphone, tablet, smartwatch, dan segala bentuk gadget (Program 100% Digital Detox)</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Mainan elektronik, kartu game, atau komik non-edukasi</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Benda tajam, korek api, atau barang berbahaya lainnya</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Uang saku berlebihan dan perhiasan berharga</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+
+         <!-- PERLENGKAPAN PESERTA (KHUSUS PUTRI) -->
+        <section id="perlengkapan" class="genta-section genta-section-alt">
+            <div class="genta-container">
+                <div class="genta-section-header">
+                    <span class="genta-eyebrow">PERSIAPAN KEGIATAN</span>
+                    <h2 class="genta-section-title">Perlengkapan Santri Putri (Perempuan)</h2>
+                    <p class="genta-section-subtitle">
+                        Mohon pastikan seluruh perlengkapan wajib dibawa dan beri label nama pada barang pribadi adinda.
+                    </p>
+                </div>
+
+                <div class="genta-gear-grid">
+                    <!-- Kolom Wajib Dibawa -->
+                    <div class="genta-gear-box">
+                        <div class="genta-gear-head">
+                            <div class="genta-gear-badge-ok">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <h3>Wajib Dibawa (Santri Putri)</h3>
+                        </div>
+
+                        <ul class="genta-gear-list">
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Mukena (minimal 2 setel agar tetap bersih dan nyaman)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Kerudung (4 buah)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Kaos lengan panjang &amp; celana training panjang untuk sesi Jiu-Jitsu</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Pakaian ganti harian sopan secukupnya &amp; pakaian dalam</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Peralatan mandi &amp; pribadi (handuk, sabun, sikat &amp; pasta gigi)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span> alat tulis (buku catatan + pulpen)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Tumbler air minum pribadi &amp; sandal jepit</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Obat-obatan pribadi (jika memiliki riwayat kesehatan khusus)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Perlengkapan Tidur (Selimut/Jaket, Bantal Dll)</span>
+                            </li>
+                            <li>
+                                <span class="genta-check-icon">&#10003;</span>
+                                <span>Alat makan (Sendok, Piring/tepak, Dll)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Dilarang Keras -->
+                    <div class="genta-gear-box genta-gear-box-danger">
+                        <div class="genta-gear-head">
+                            <div class="genta-gear-badge-no">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                                </svg>
+                            </div>
+                            <h3>Dilarang Keras Dibawa</h3>
+                        </div>
+
+                        <ul class="genta-gear-list">
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>HP / Smartphone, tablet, smartwatch, dan segala bentuk gadget (Program 100% Digital Detox)</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Mainan elektronik,Mainan non-elektronik, kartu game, atau komik non-edukasi</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Benda tajam, korek api, atau barang berbahaya lainnya</span>
+                            </li>
+                            <li>
+                                <span class="genta-cross-icon">&#10005;</span>
+                                <span>Uang saku berlebihan, Make Up, dan perhiasan berharga</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- PENDAFTARAN (CLEAN WITHOUT IFRAME & NO WA BUTTON) -->
+        <section id="pendaftaran" class="genta-section">
+            <div class="genta-container">
+                <div class="genta-reg-card">
+                    <span class="genta-badge">KUOTA TERBATAS 40 peserta</span>
+                    <h2>Pendaftaran Peserta GENTA 2026</h2>
+                    <p class="genta-reg-lead">
+                        Daftarkan putra Anda sekarang melalui formulir Google Form resmi di bawah ini untuk mengamankan kursi kegiatan Pesantren Kilat tanggal 25 – 27 Desember 2026.
+                    </p>
+
+                    <div class="genta-reg-steps">
+                        <div class="genta-step-pill"><strong>1.</strong> Klik tombol Google Form</div>
+                        <div class="genta-step-pill"><strong>2.</strong> Isi biodata lengkap Peserta</div>
+                        <div class="genta-step-pill"><strong>3.</strong> Konfirmasi ke narahubung panitia</div>
+                    </div>
+
+                    <div>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQ2D1fPOHzS8-S0zw6DJgHI-1yGOKI_ysruu-PMgGAFZh-GQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="genta-btn-primary">
+                            <span>Isi Formulir Pendaftaran (Google Form)</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="genta-reg-contact-text">
+                        Narahubung Panitia: <strong>0812-2262-6499 (Bu Heni)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="genta-footer">
+            <div class="genta-container genta-footer-inner">
+                <div class="genta-footer-brand">
+                    <div class="genta-footer-logo-wrap">
+                        <svg class="genta-footer-svg" width="36" height="32" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 20C14 35 16 62 35 76C52 88 76 86 91 71C103 59 104 37 98 20C100 35 95 51 82 60C68 70 48 69 35 58C23 48 19 33 22 20Z" fill="#C89D28"/>
+                            <path d="M36 28C45 28 53 31 58 36V58C53 53 45 50 36 50V28Z" fill="#0F5238"/>
+                            <path d="M84 28C75 28 67 31 62 36V58C67 53 75 50 84 50V28Z" fill="#0F5238"/>
+                        </svg>
+                    </div>
+                    <div class="genta-footer-info">
+                        <strong>GENTA 2026 — Pesantren Liburan (25–27 Desember 2026)</strong><br>
+                        <span>Generasi Tangguh &amp; Tauladan &bull; Islamic Youth Camp</span>
+                    </div>
+                </div>
+
+                <div class="genta-footer-contact">
+                    Narahubung Panitia: <strong>0812-2262-6499 (Bu Heni)</strong>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
